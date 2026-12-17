@@ -69,6 +69,14 @@ arguments arbitrary (which is called variadic) and can only be used
 once. The arguments are then packed as a tuple and passed to the
 function.
 
+Optional positional arguments before a required variadic argument are
+ambiguous and cause Click to raise a `TypeError` when the command is
+invoked. For example, an optional `UNIT` followed by required `CITIES...`
+does not make it clear whether the first value is the unit or a city.
+Use an option for `UNIT` instead. Optional positional arguments before
+an optional variadic argument are allowed, but should be used sparingly
+because the parser assigns values to positional arguments in order.
+
 ```{eval-rst}
 .. click:example::
 
